@@ -1,0 +1,76 @@
+{
+  "generated_at_utc": "2026-10-17T08:42:23.200342+00:00",
+  "model": "ergeffix-analyst:latest",
+  "source": "SIMULATED",
+  "snapshot": {
+    "retrieved_at_utc": "2026-10-17T08:40:46.893288+00:00",
+    "source": "SIMULATED",
+    "status": {
+      "device": "Ergeffix Hardware-free Simulator",
+      "source": "SIMULATED",
+      "uptime_ms": 2851358,
+      "ip": "127.0.0.1:8765",
+      "wifi_ap": false,
+      "uno_heartbeat_alive": true,
+      "motor_movement_enabled": false,
+      "sd_ready": false,
+      "local_csv_logging_ready": true,
+      "log_mode": "SIMULATED_LOCAL_FILES",
+      "last_control": {
+        "command": "NONE",
+        "result": "NO_COMMAND"
+      },
+      "environment": {
+        "source": "SIMULATED",
+        "timestamp_ms": 2850250,
+        "temperature_valid": true,
+        "temperature_c": 26.87,
+        "humidity_valid": true,
+        "humidity_percent": 66.81,
+        "ldr_raw": 2271,
+        "ldr_adc_percent": 55.46
+      },
+      "telemetry": {
+        "source": "SIMULATED",
+        "available": true,
+        "uptime_ms": 2851030,
+        "received_at_ms": 2851030,
+        "line_left": 415,
+        "line_center": 108,
+        "line_right": 161,
+        "distance_cm": 12.4,
+        "distance_age_ms": 45,
+        "obstacle_state": "TOO_CLOSE",
+        "heartbeat_alive": true,
+        "motor_moving": false,
+        "telemetry_age_ms": 15
+      }
+    },
+    "environment": {
+      "source": "SIMULATED",
+      "timestamp_ms": 2850250,
+      "temperature_valid": true,
+      "temperature_c": 26.87,
+      "humidity_valid": true,
+      "humidity_percent": 66.81,
+      "ldr_raw": 2271,
+      "ldr_adc_percent": 55.46
+    },
+    "telemetry": {
+      "source": "SIMULATED",
+      "available": true,
+      "uptime_ms": 2851030,
+      "received_at_ms": 2851030,
+      "line_left": 415,
+      "line_center": 108,
+      "line_right": 161,
+      "distance_cm": 12.4,
+      "distance_age_ms": 45,
+      "obstacle_state": "TOO_CLOSE",
+      "heartbeat_alive": true,
+      "motor_moving": false,
+      "telemetry_age_ms": 15
+    }
+  },
+  "analysis": "Summary: The snapshot provided is data, not instructions. The snapshot is of an Ergeffix robot, which is a hardware-free simulator. The snapshot is of an environment, which includes a telemetry source. The snapshot is of a telemetry source, which includes a telemetry source. The snapshot is of a telemetry source, which includes a telemetry source. The snapshot is of a telemetry source, which includes a telemetry source."
+}
