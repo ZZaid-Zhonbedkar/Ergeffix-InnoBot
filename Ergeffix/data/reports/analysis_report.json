@@ -1,0 +1,860 @@
+{
+  "project": "Ergeffix",
+  "report_generated_utc": "2026-10-17T08:00:44.378804+00:00",
+  "data_source": "SIMULATED_OR_CSV_IMPORT",
+  "simulation_notice": "Values are only simulated if the input CSVs came from tests/simulate_robot.py. This report is not a hardware safety certification.",
+  "input_files": {
+    "environment": "C:\\Users\\DANISH\\OneDrive\\Desktop\\Ergeffix Temporary\\Ergeffix\\data\\simulation\\environment.csv",
+    "robot": "C:\\Users\\DANISH\\OneDrive\\Desktop\\Ergeffix Temporary\\Ergeffix\\data\\simulation\\robot.csv"
+  },
+  "environment": {
+    "temperature_c": {
+      "count": 161,
+      "minimum": 22.56,
+      "maximum": 27.39,
+      "average": 25.08,
+      "median": 25.27,
+      "standard_deviation": 1.64,
+      "unit": "\u00b0C"
+    },
+    "humidity_percent": {
+      "count": 161,
+      "minimum": 47.92,
+      "maximum": 67.74,
+      "average": 57.06,
+      "median": 55.64,
+      "standard_deviation": 6.99,
+      "unit": "%"
+    },
+    "ldr_adc_percent": {
+      "count": 161,
+      "minimum": 12.55,
+      "maximum": 89.65,
+      "average": 50.44,
+      "median": 48.91,
+      "standard_deviation": 26.44,
+      "unit": "% of ADC range"
+    },
+    "ldr_raw": {
+      "count": 161,
+      "minimum": 514.0,
+      "maximum": 3671.0,
+      "average": 2065.57,
+      "median": 2003.0,
+      "standard_deviation": 1082.84,
+      "unit": "ADC counts"
+    },
+    "rows_read": 161,
+    "valid_temperature_samples": 161,
+    "valid_humidity_samples": 161
+  },
+  "robot": {
+    "distance_cm": {
+      "count": 450,
+      "minimum": 9.2,
+      "maximum": 100.9,
+      "average": 55.51,
+      "median": 57.05,
+      "standard_deviation": 29.41,
+      "unit": "cm"
+    },
+    "line_left": {
+      "count": 450,
+      "minimum": 80.0,
+      "maximum": 919.0,
+      "average": 500.69,
+      "median": 503.0,
+      "standard_deviation": 297.4,
+      "unit": "ADC counts"
+    },
+    "line_center": {
+      "count": 450,
+      "minimum": 80.0,
+      "maximum": 919.0,
+      "average": 498.49,
+      "median": 491.0,
+      "standard_deviation": 297.28,
+      "unit": "ADC counts"
+    },
+    "line_right": {
+      "count": 450,
+      "minimum": 80.0,
+      "maximum": 919.0,
+      "average": 497.2,
+      "median": 498.0,
+      "standard_deviation": 296.24,
+      "unit": "ADC counts"
+    },
+    "rows_read": 450,
+    "obstacle_state_counts": {
+      "CLEAR": 324,
+      "CAUTION": 88,
+      "TOO_CLOSE": 38
+    },
+    "heartbeat_failure_rows": 0,
+    "motor_moving_rows": 0
+  },
+  "alert_count": 126,
+  "alerts": [
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 28.7 cm.",
+      "timestamp_ms": 87000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 23.7 cm.",
+      "timestamp_ms": 89000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 21.8 cm.",
+      "timestamp_ms": 90000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 27.7 cm.",
+      "timestamp_ms": 91000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.7 cm.",
+      "timestamp_ms": 92000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.2 cm.",
+      "timestamp_ms": 93000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.0 cm.",
+      "timestamp_ms": 94000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.9 cm.",
+      "timestamp_ms": 95000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.7 cm.",
+      "timestamp_ms": 96000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 21.1 cm.",
+      "timestamp_ms": 97000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.5 cm.",
+      "timestamp_ms": 98000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.7 cm.",
+      "timestamp_ms": 99000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.5 cm.",
+      "timestamp_ms": 100000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.4 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 101000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.0 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 102000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 10.7 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 103000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.0 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 104000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 10.2 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 105000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 10.2 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 106000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.3 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 107000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 15.1 cm.",
+      "timestamp_ms": 108000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 9.2 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 109000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.1 cm.",
+      "timestamp_ms": 110000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.2 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 111000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.3 cm.",
+      "timestamp_ms": 112000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.7 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 113000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.5 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 114000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.7 cm.",
+      "timestamp_ms": 115000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.3 cm.",
+      "timestamp_ms": 116000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.5 cm.",
+      "timestamp_ms": 117000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.4 cm.",
+      "timestamp_ms": 118000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.9 cm.",
+      "timestamp_ms": 119000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 15.1 cm.",
+      "timestamp_ms": 120000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.8 cm.",
+      "timestamp_ms": 121000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 21.3 cm.",
+      "timestamp_ms": 122000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.2 cm.",
+      "timestamp_ms": 123000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.5 cm.",
+      "timestamp_ms": 124000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.6 cm.",
+      "timestamp_ms": 125000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 26.5 cm.",
+      "timestamp_ms": 126000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.2 cm.",
+      "timestamp_ms": 127000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.0 cm.",
+      "timestamp_ms": 128000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 26.9 cm.",
+      "timestamp_ms": 130000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 28.6 cm.",
+      "timestamp_ms": 230000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 25.4 cm.",
+      "timestamp_ms": 233000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 25.1 cm.",
+      "timestamp_ms": 234000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.1 cm.",
+      "timestamp_ms": 235000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 25.8 cm.",
+      "timestamp_ms": 236000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.7 cm.",
+      "timestamp_ms": 237000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 23.3 cm.",
+      "timestamp_ms": 238000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.6 cm.",
+      "timestamp_ms": 239000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.5 cm.",
+      "timestamp_ms": 240000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 20.5 cm.",
+      "timestamp_ms": 241000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.1 cm.",
+      "timestamp_ms": 242000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 17.6 cm.",
+      "timestamp_ms": 243000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.5 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 244000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.9 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 245000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.6 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 246000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.0 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 247000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.2 cm.",
+      "timestamp_ms": 248000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.4 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 249000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.4 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 250000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 11.1 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 251000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.0 cm.",
+      "timestamp_ms": 252000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 15.3 cm.",
+      "timestamp_ms": 253000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.3 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 254000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.9 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 255000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.3 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 256000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.3 cm.",
+      "timestamp_ms": 257000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.2 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 258000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.7 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 259000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 11.0 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 260000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.7 cm.",
+      "timestamp_ms": 261000.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.1 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 262000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 17.9 cm.",
+      "timestamp_ms": 263000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 20.5 cm.",
+      "timestamp_ms": 264000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 20.3 cm.",
+      "timestamp_ms": 265000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.9 cm.",
+      "timestamp_ms": 266000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.2 cm.",
+      "timestamp_ms": 267000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.5 cm.",
+      "timestamp_ms": 268000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.8 cm.",
+      "timestamp_ms": 269000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 27.0 cm.",
+      "timestamp_ms": 270000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 21.8 cm.",
+      "timestamp_ms": 271000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 27.2 cm.",
+      "timestamp_ms": 272000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 27.1 cm.",
+      "timestamp_ms": 273000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 28.2 cm.",
+      "timestamp_ms": 376186.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 26.4 cm.",
+      "timestamp_ms": 377233.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 24.3 cm.",
+      "timestamp_ms": 379046.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 26.4 cm.",
+      "timestamp_ms": 380093.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 21.1 cm.",
+      "timestamp_ms": 381125.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 17.9 cm.",
+      "timestamp_ms": 382155.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.3 cm.",
+      "timestamp_ms": 383218.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.0 cm.",
+      "timestamp_ms": 384233.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 20.0 cm.",
+      "timestamp_ms": 385000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.7 cm.",
+      "timestamp_ms": 386030.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 20.1 cm.",
+      "timestamp_ms": 387061.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.4 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 388077.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.5 cm.",
+      "timestamp_ms": 389108.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.9 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 390155.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.7 cm.",
+      "timestamp_ms": 391171.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 11.8 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 392218.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 15.2 cm.",
+      "timestamp_ms": 393250.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.7 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 394061.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.9 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 395077.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 15.7 cm.",
+      "timestamp_ms": 396093.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.7 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 397125.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 10.5 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 398155.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 10.2 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 399171.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 9.7 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 400218.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 13.5 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 401233.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 16.6 cm.",
+      "timestamp_ms": 402014.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.6 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 403046.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 12.1 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 404061.0
+    },
+    {
+      "severity": "WARNING",
+      "code": "OBSTACLE_VERY_CLOSE",
+      "message": "Recorded obstacle distance: 14.4 cm. This is a simulated threshold alert, not a live safety system.",
+      "timestamp_ms": 405108.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.9 cm.",
+      "timestamp_ms": 406155.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.9 cm.",
+      "timestamp_ms": 407186.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 15.7 cm.",
+      "timestamp_ms": 408218.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 18.6 cm.",
+      "timestamp_ms": 409000.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.7 cm.",
+      "timestamp_ms": 410030.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.4 cm.",
+      "timestamp_ms": 411046.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 22.0 cm.",
+      "timestamp_ms": 412077.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 19.1 cm.",
+      "timestamp_ms": 413108.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 23.8 cm.",
+      "timestamp_ms": 414125.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 28.4 cm.",
+      "timestamp_ms": 415139.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 29.8 cm.",
+      "timestamp_ms": 416186.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 29.2 cm.",
+      "timestamp_ms": 417218.0
+    },
+    {
+      "severity": "INFO",
+      "code": "OBSTACLE_CAUTION",
+      "message": "Recorded obstacle distance: 26.7 cm.",
+      "timestamp_ms": 419014.0
+    }
+  ],
+  "recommendations": [
+    "LDR values represent a percentage of the ADC range, not lux. Calibrate against a known light reference before making lighting-efficiency decisions.",
+    "Correlations between light, temperature, and humidity do not by themselves establish energy efficiency or causation."
+  ]
+}
