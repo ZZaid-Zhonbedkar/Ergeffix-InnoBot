@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "ergeffix-database": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/venv/bin/python",
+      "args": ["${workspaceFolder}/python/mcp_server/database_server.py"]
+    },
+    "ergeffix-ollama": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/venv/bin/python",
+      "args": ["${workspaceFolder}/python/mcp_server/ollama_server.py"],
+      "env": {
+        "ERGEFFIX_OLLAMA_URL": "http://127.0.0.1:11434",
+        "ERGEFFIX_QWEN_MODEL": "qwen2.5:0.5b",
+        "ERGEFFIX_LLAVA_MODEL": "llava:latest"
+      }
+    }
+  }
+}
