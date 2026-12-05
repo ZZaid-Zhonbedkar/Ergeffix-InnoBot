@@ -1,0 +1,27 @@
+{
+  "model": "llava",
+  "capture_id": 1,
+  "image_path": "/home/zaid-zhonbedkar/Desktop/Ergeffix/Ergeffix Temporary/Ergeffix/data/camera/images/esp32-cam-room-1/1796382675601.jpg",
+  "metadata": {
+    "id": 1,
+    "timestamp_ms": 1796382675601,
+    "camera_id": "esp32-cam-room-1",
+    "area": "Living room",
+    "category": "Lighting",
+    "lighting": "artificial",
+    "image_path": "data/camera/images/esp32-cam-room-1/1796382675601.jpg",
+    "bytes": 13,
+    "content_type": "image/jpeg",
+    "absolute_image_path": "/home/zaid-zhonbedkar/Desktop/Ergeffix/Ergeffix Temporary/Ergeffix/data/camera/images/esp32-cam-room-1/1796382675601.jpg",
+    "image_exists": true,
+    "normalized_zone": "living_room"
+  },
+  "questions": [
+    "Identify the appliance and visible model labels.",
+    "Read BEE/star-rating sticker evidence if visible.",
+    "Distinguish natural, artificial, and mixed lighting.",
+    "Assess visible occupancy evidence.",
+    "Assess visible dampness or mould risk.",
+    "Issue CRITICAL SAFETY ALERT only for clear smoke, flame, extreme heat, or unsafe electrical evidence."
+  ]
+}

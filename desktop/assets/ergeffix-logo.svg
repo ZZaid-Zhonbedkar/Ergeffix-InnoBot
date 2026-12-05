@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540">
+  <rect width="900" height="540" fill="#ffffff"/>
+  <g transform="translate(450 205)">
+    <path d="M-150 28a150 150 0 0 1 300 0" fill="none" stroke="#dfe6e9" stroke-width="8"/>
+    <path d="M-150 28a150 150 0 0 1 300 0" fill="none" stroke="#176b73" stroke-width="13" stroke-dasharray="170 80"/>
+    <path d="M-128 54a128 128 0 0 1 256 0" fill="none" stroke="#244a73" stroke-width="14" stroke-dasharray="140 70"/>
+    <circle cx="0" cy="0" r="78" fill="#fff" stroke="#244a73" stroke-width="18"/>
+    <path d="M0 -32v64" stroke="#75a33b" stroke-width="16" stroke-linecap="round"/>
+    <path d="M-45 20h90" stroke="#244a73" stroke-width="13" stroke-linecap="round"/>
+    <path d="M-18 -7h36l18 27h-72z" fill="#f2bf3f"/>
+    <circle cx="0" cy="-54" r="16" fill="#176b73"/>
+    <path d="M-118 64c-58 16-84 62-62 104 27-38 66-55 118-55" fill="#75a33b"/>
+    <path d="M118 64c58 16 84 62 62 104-27-38-66-55-118-55" fill="#75a33b"/>
+    <path d="M-95 150c35-72 105-82 158-32-35 58-105 82-158 32z" fill="#75a33b"/>
+    <path d="M-72 150c52-22 89-48 124-82" fill="none" stroke="#cfe0bd" stroke-width="7" stroke-linecap="round"/>
+    <g fill="none" stroke="#244a73" stroke-width="10">
+      <path d="M-174 35l-38 22l-32-16l-22 38"/>
+      <circle cx="-266" cy="79" r="38" fill="#fff"/>
+      <circle cx="-266" cy="79" r="8" fill="#244a73"/>
+    </g>
+    <g fill="none" stroke="#244a73" stroke-width="10">
+      <path d="M174 35l38 22l32-16l22 38"/>
+      <circle cx="266" cy="79" r="38" fill="#fff"/>
+      <circle cx="266" cy="79" r="12" fill="#244a73"/>
+    </g>
+  </g>
+  <text x="450" y="435" text-anchor="middle" fill="#176b73" font-family="DejaVu Sans, sans-serif" font-size="96" font-weight="900" letter-spacing="7">ERGEFFIX</text>
+  <text x="450" y="486" text-anchor="middle" fill="#5e665d" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" letter-spacing="2">INTELLIGENT ENVIRONMENTAL DATA ANALYSIS</text>
+  <text x="450" y="522" text-anchor="middle" fill="#244a73" font-family="DejaVu Serif, serif" font-size="18">Copyright (C) Zaid Zhonbedkar 2026</text>
+</svg>

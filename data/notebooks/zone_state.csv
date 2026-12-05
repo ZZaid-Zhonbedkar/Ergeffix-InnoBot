@@ -1,0 +1,2 @@
+zone,temperature_c_mean,humidity_percent_mean,lux_mean,readings,captures,sunlight_captures,artificial_captures
+living_room,24.8,54.2,320.0,1,1,0,1

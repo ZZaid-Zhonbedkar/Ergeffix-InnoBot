@@ -1,0 +1,2 @@
+timestamp_ms,camera_id,area,category,lighting,image_path,bytes
+1796382675601,esp32-cam-room-1,Living room,Lighting,artificial,data/camera/images/esp32-cam-room-1/1796382675601.jpg,13

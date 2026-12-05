@@ -1,0 +1,2 @@
+id,timestamp_ms,source_device,zone,temperature_c,humidity_percent,lux,distance_cm,ldr_adc,raw_json,quality,temperature_invalid,humidity_invalid,lux_invalid,distance_invalid,ldr_invalid,temperature_c_abrupt_change,humidity_percent_abrupt_change,ldr_adc_abrupt_change,comfort_temperature_ok,humidity_comfort_ok,dampness_risk
+1,1796382660180,esp32-main,living_room,24.8,54.2,320.0,140.0,1870.0,,measured,False,False,False,False,False,False,False,False,True,True,False

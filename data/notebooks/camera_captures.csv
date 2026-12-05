@@ -1,0 +1,2 @@
+id,timestamp_ms,camera_id,area,category,lighting,image_path,bytes,content_type,absolute_image_path,image_exists,normalized_zone
+1,1796382675601,esp32-cam-room-1,Living room,Lighting,artificial,data/camera/images/esp32-cam-room-1/1796382675601.jpg,13,image/jpeg,/home/zaid-zhonbedkar/Desktop/Ergeffix/Ergeffix Temporary/Ergeffix/data/camera/images/esp32-cam-room-1/1796382675601.jpg,True,living_room

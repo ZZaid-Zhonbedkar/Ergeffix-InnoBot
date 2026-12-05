@@ -1,0 +1,30 @@
+{
+  "model": "qwen",
+  "zone": "living_room",
+  "supplied_readings": {
+    "zone": "living_room",
+    "temperature_c_mean": 24.8,
+    "humidity_percent_mean": 54.2,
+    "lux_mean": 320.0,
+    "readings": 1,
+    "captures": 1,
+    "sunlight_captures": 0,
+    "artificial_captures": 1
+  },
+  "questions": [
+    "Assess comfort and whether heating or cooling is likely needed.",
+    "Assess humidity, condensation, dampness, and equipment moisture risk.",
+    "Assess natural/artificial lighting efficiency using only supplied LDR/lux evidence.",
+    "Assess occupancy actions only if occupancy evidence is supplied.",
+    "Do not calculate electrical efficiency without measured input and output power.",
+    "If smoke, fire, extreme heat, or unsafe electrical connections are not in an image, say not observed."
+  ],
+  "required_format": [
+    "Summary",
+    "Measured evidence",
+    "Risks",
+    "Possible explanations",
+    "Recommended actions",
+    "Next tests"
+  ]
+}
