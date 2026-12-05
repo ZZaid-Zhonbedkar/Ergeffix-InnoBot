@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a63">
+  <meta name="description" content="Ergeffix — an intelligent environmental data analysis and robotic capture platform.">
+  <title>Ergeffix — Intelligent Environmental Data Analysis</title>
+  <style>
+    :root {
+      --navy: #173a63;
+      --navy-deep: #102c50;
+      --gold: #d6a756;
+      --green: #6f9e58;
+      --blue: #2a7895;
+      --paper: #f5f2ea;
+      --card: #fffdfa;
+      --ink: #26364d;
+      --muted: #6d776f;
+      --line: #dfd9cb;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    .sans, button, .nav-links, .eyebrow, .metric-value, .tag, .chip,
+    .footer, .section-kicker, .architecture-label {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 242, 234, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 58, 99, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .brand img { width: 52px; height: 52px; object-fit: contain; }
+    .brand strong { font-size: 21px; letter-spacing: 0.5px; }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: white !important;
+      border-radius: 999px;
+      padding: 10px 17px;
+    }
+
+    .hero {
+      max-width: 1180px;
+      min-height: 610px;
+      margin: auto;
+      padding: 72px 24px 76px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 54px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before { content: ''; width: 32px; height: 2px; background: var(--gold); }
+
+    h1 {
+      max-width: 720px;
+      margin: 0;
+      color: var(--navy-deep);
+      font-size: clamp(48px, 6vw, 78px);
+      line-height: 0.98;
+      letter-spacing: -3px;
+    }
+
+    .hero-copy > p {
+      max-width: 620px;
+      margin: 24px 0 28px;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 20px;
+      border: 1px solid var(--navy);
+      border-radius: 10px;
+      color: var(--navy);
+      background: transparent;
+      text-decoration: none;
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .button.primary { background: var(--navy); color: white; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(23,58,99,.12); }
+
+    .hero-visual { position: relative; min-height: 430px; }
+    .orbit {
+      position: absolute;
+      inset: 4% 2% 5% 5%;
+      border: 1px solid rgba(23,58,99,.12);
+      border-radius: 50%;
+      transform: rotate(-8deg);
+    }
+    .orbit::before, .orbit::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(111,158,88,.18);
+    }
+    .orbit::before { inset: 45px; }
+    .orbit::after { inset: 94px; }
+
+    .logo-stage {
+      position: absolute;
+      width: 76%;
+      max-width: 430px;
+      aspect-ratio: 1;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(23,58,99,.14);
+      display: grid;
+      place-items: center;
+    }
+    .logo-stage img { width: 88%; height: 88%; object-fit: contain; }
+
+    .float-card {
+      position: absolute;
+      z-index: 3;
+      background: rgba(255,253,250,.94);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 15px;
+      box-shadow: 0 14px 38px rgba(23,58,99,.12);
+      font-family: Inter, "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .float-card b { display: block; color: var(--navy); font-size: 18px; margin-bottom: 1px; }
+    .float-card.one { left: 0; top: 18%; }
+    .float-card.two { right: -3%; bottom: 23%; }
+    .float-card.three { left: 12%; bottom: 5%; }
+
+    section { scroll-margin-top: 76px; }
+
+    .metrics {
+      background: var(--navy);
+      color: white;
+    }
+    .metrics-inner {
+      max-width: 1180px;
+      margin: auto;
+      padding: 34px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .metric { border-right: 1px solid rgba(255,255,255,.15); padding: 4px 28px; }
+    .metric:first-child { padding-left: 0; }
+    .metric:last-child { border-right: 0; }
+    .metric-value { display: block; color: #f0c873; font-size: 26px; font-weight: 900; }
+    .metric span:last-child { color: #dae3ed; font-size: 13px; }
+
+    .section { max-width: 1180px; margin: auto; padding: 92px 24px; }
+    .section-head { max-width: 720px; margin-bottom: 38px; }
+    .section-kicker {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h2 { margin: 8px 0 12px; color: var(--navy-deep); font-size: clamp(36px, 4vw, 52px); line-height: 1.06; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 17px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature-card {
+      min-height: 245px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      transition: .25s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 18px 46px rgba(23,58,99,.10); }
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #edf2ee;
+      color: var(--green);
+      font-family: Inter, sans-serif;
+      font-weight: 900;
+    }
+    .feature-card h3 { margin: 22px 0 8px; color: var(--navy); }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .architecture { background: #ece8dc; }
+    .architecture-inner { max-width: 1180px; margin: auto; padding: 92px 24px; }
+    .architecture-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      gap: 10px;
+    }
+    .architecture-node {
+      min-height: 148px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(23,58,99,.05);
+    }
+    .architecture-node strong { color: var(--navy); }
+    .architecture-node span { color: var(--muted); font-size: 12px; margin-top: 7px; }
+    .architecture-arrow { color: var(--gold); font-size: 28px; text-align: center; }
+
+    .hardware-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .hardware-list { display: grid; gap: 10px; }
+    .hardware-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
+      padding: 13px 0;
+    }
+    .hardware-row strong { color: var(--navy); }
+    .tag { color: #59665e; background: #edf1e9; border-radius: 999px; padding: 5px 9px; font-size: 11px; font-weight: 800; }
+
+    .ai-panel {
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+      color: white;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .ai-panel h2 { color: white; }
+    .ai-panel p { color: #ccd6e2; }
+    .question-list { display: grid; gap: 8px; }
+    .question-list span {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: #edf2f7;
+      font-family: Inter, sans-serif;
+      font-size: 13px;
+    }
+
+    .footer {
+      background: #102c50;
+      color: #cbd6e3;
+      padding: 54px 24px 24px;
+    }
+    .footer-inner { max-width: 1180px; margin: auto; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+    .footer h3 { color: white; font-family: Georgia, serif; }
+    .footer a { color: #cbd6e3; text-decoration: none; display: block; margin: 8px 0; }
+    .copyright { border-top: 1px solid rgba(255,255,255,.12); margin-top: 36px; padding-top: 18px; font-size: 12px; }
+
+    @media (max-width: 900px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .hero-visual { min-height: 350px; }
+      .metrics-inner { grid-template-columns: repeat(2, 1fr); }
+      .metric { border-bottom: 1px solid rgba(255,255,255,.15); padding: 18px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .architecture-map { grid-template-columns: 1fr; }
+      .architecture-arrow { transform: rotate(90deg); }
+      .hardware-layout, .ai-panel { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav { padding: 0 16px; }
+      .brand strong { font-size: 17px; }
+      .hero { padding-left: 18px; padding-right: 18px; }
+      h1 { letter-spacing: -2px; }
+      .metrics-inner { grid-template-columns: 1fr 1fr; }
+      .metric { padding: 13px; }
+      .float-card { display: none; }
+      .section, .architecture-inner { padding-left: 18px; padding-right: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Ergeffix home">
+        <img src="desktop/assets/ergeffix-logo.png" alt="Ergeffix logo">
+        <strong>ERGEFFIX</strong>
+      </a>
+      <div class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#ai">AI Analysis</a>
+        <a class="nav-cta" href="#project">View Project</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">UN SDG 12 · Innovation Project</div>
+        <h1>Engineering<br>a smarter environment.</h1>
+        <p>Ergeffix is a safety-aware robotics and environmental intelligence platform for room monitoring, appliance analysis, energy efficiency, and local AI-driven decisions.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#architecture">Explore the platform</a>
+          <a class="button" href="https://github.com/" target="_blank" rel="noopener">Source on GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Ergeffix system diagram">
+        <div class="orbit"></div>
+        <div class="float-card one"><b>ESP32-CAM</b>Remote capture</div>
+        <div class="float-card two"><b>Qwen · LLaVA</b>Local AI analysis</div>
+        <div class="float-card three"><b>SQLite</b>Persistent evidence</div>
+        <div class="logo-stage">
+          <img src="desktop/assets/ergeffix-logo.png" alt="Ergeffix intelligent environmental data analysis logo">
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics">
+      <div class="metrics-inner">
+        <div class="metric"><span class="metric-value">2</span><span>Microcontroller layers</span></div>
+        <div class="metric"><span class="metric-value">Local</span><span>Qwen & LLaVA analysis</span></div>
+        <div class="metric"><span class="metric-value">SQLite</span><span>Capture & sensor database</span></div>
+        <div class="metric"><span class="metric-value">GPL-3</span><span>Open-source license</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="project">
+      <div class="section-head">
+        <div class="section-kicker">What Ergeffix does</div>
+        <h2>From physical evidence to practical efficiency.</h2>
+        <p>Combine robot telemetry, room sensors, camera captures, data preprocessing, and safety-conscious AI analysis in one complete system.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Environmental sensing</h3>
+          <p>Temperature, relative humidity, light levels, distance, robot motion, and line-sensor evidence are preserved with source and quality metadata.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Visual capture</h3>
+          <p>Wi-Fi ESP32-CAM frames capture rooms, objects, appliances, BEE mandate stickers, natural light, and artificial lighting conditions.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Responsible AI</h3>
+          <p>Qwen analyzes cleaned logs while LLaVA interprets frames. Results remain traceable, uncertainty-aware, and advisory rather than autonomous control.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="architecture" id="architecture">
+      <div class="architecture-inner">
+        <div class="section-head">
+          <div class="section-kicker">System architecture</div>
+          <h2>Designed for evidence across every layer.</h2>
+          <p>A safety-gated robot controller, Wi-Fi backend, persistent database, MCP tools, notebooks, local models, and desktop console.</p>
+        </div>
+
+        <div class="architecture-map">
+          <div class="architecture-node"><strong>Arduino Uno</strong><span>Motors · line sensors · ultrasonic · safety gates</span></div>
+          <div class="architecture-arrow">→</div>
+          <div class="architecture-node"><strong>ESP32 + Camera</strong><span>DHT22 · LDR · SD · Wi-Fi image upload</span></div>
+          <div class="architecture-arrow">→</div>
+          <div class="architecture-node"><strong>Rust + SQLite</strong><span>Capture APIs · sensor database · commands</span></div>
+        </div>
+        <div class="architecture-map" style="grid-template-columns:1fr 1fr 1fr 1fr 1fr; margin-top:18px">
+          <div></div>
+          <div class="architecture-arrow" style="grid-column:2">↓</div>
+          <div></div>
+          <div class="architecture-arrow" style="grid-column:4">→</div>
+          <div></div>
+        </div>
+        <div class="architecture-map">
+          <div class="architecture-node"><strong>MCP Data</strong><span>Captures · readings · zone state · CSV export</span></div>
+          <div class="architecture-arrow">→</div>
+          <div class="architecture-node"><strong>Jupyter</strong><span>Cleaning · preprocessing · engineering features</span></div>
+          <div class="architecture-arrow">→</div>
+          <div class="architecture-node"><strong>Qwen + LLaVA</strong><span>Logs · frames · evidence-based findings</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="hardware-layout">
+        <div>
+          <div class="section-kicker">Hardware</div>
+          <h2>Built from open, accessible components.</h2>
+          <p>Ergeffix separates safety-critical robot control from Wi-Fi sensing and visual monitoring while keeping grounded communication between layers.</p>
+        </div>
+        <div class="hardware-list">
+          <div class="hardware-row"><strong>Arduino Uno R3</strong><span class="tag">Final motion authority</span></div>
+          <div class="hardware-row"><strong>L298N motor driver</strong><span class="tag">Dual-channel PWM</span></div>
+          <div class="hardware-row"><strong>ESP32 + ESP32-CAM</strong><span class="tag">Wi-Fi & imaging</span></div>
+          <div class="hardware-row"><strong>DHT22 & LDR</strong><span class="tag">Climate & lighting</span></div>
+          <div class="hardware-row"><strong>HC-SR04 & IR sensors</strong><span class="tag">Distance & line following</span></div>
+          <div class="hardware-row"><strong>SD card logging</strong><span class="tag">Local redundancy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ai">
+      <div class="ai-panel">
+        <div>
+          <div class="section-kicker" style="color:#f0c873">AI-ready evidence</div>
+          <h2>See the room. Understand the risk. Improve the use.</h2>
+          <p>Ergeffix asks local models focused engineering questions, but preserves explicit uncertainty and never invents unavailable measurements.</p>
+        </div>
+        <div class="question-list">
+          <span>Is heating or cooling required for the current comfort state?</span>
+          <span>Does the frame show dampness, mould, smoke or thermal damage?</span>
+          <span>Can the appliance and BEE rating evidence be identified?</span>
+          <span>How much artificial lighting is potentially wasteful?</span>
+          <span>What actions should be verified by a human before execution?</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h3>Ergeffix</h3>
+          <p>Intelligent Environmental Data Analysis — Copyright © 2026 Zaid Zhonbedkar.</p>
+        </div>
+        <div>
+          <h3>Project</h3>
+          <a href="#architecture">Architecture</a>
+          <a href="#hardware">Hardware</a>
+          <a href="#ai">AI analysis</a>
+        </div>
+        <div>
+          <h3>Open source</h3>
+          <a href="LICENSE">GNU GPL v3 License</a>
+          <a href="README.md">Project README</a>
+          <a href="desktop/README.md">Desktop application</a>
+        </div>
+      </div>
+      <div class="copyright">GNU GPL-3.0-or-later · Free Software · Ergeffix 2026</div>
+    </div>
+  </footer>
+</body>
+</html>
