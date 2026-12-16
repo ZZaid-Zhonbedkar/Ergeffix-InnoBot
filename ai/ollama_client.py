@@ -1,4 +1,3 @@
-
 """Client for the local Ergeffix Analyst Ollama model."""
 
 import requests
@@ -49,8 +48,16 @@ class OllamaClient:
                 *messages,
             ],
             "stream": False,
+            "think": False,
+            "keep_alive": "2m",
             "options": {
                 "temperature": temperature,
+                "top_p": 0.8,
+                "top_k": 20,
+                "num_ctx": 4096,
+                "num_predict": 600,
+                "num_batch": 128,
+                "repeat_penalty": 1.05,
             },
         }
 
@@ -99,3 +106,29 @@ class OllamaClient:
         return self.chat([
             {"role": "user", "content": prompt},
         ])
+
+    def check_health(self):
+        """Verify that Ollama is reachable and the configured model exists."""
+        try:
+            response = requests.get(
+                f"{self.base_url}/api/tags",
+                timeout=5,
+            )
+            response.raise_for_status()
+            models = response.json().get("models", [])
+        except requests.exceptions.RequestException as exc:
+            raise RuntimeError(
+                "Ollama is not reachable. Run bash ai/setup_ollama.sh."
+            ) from exc
+
+        names = {
+            model.get("name", "")
+            for model in models
+            if isinstance(model, dict)
+        }
+        if self.model not in names:
+            raise RuntimeError(
+                f"Model '{self.model}' is missing. Run bash ai/setup_ollama.sh."
+            )
+
+        return True

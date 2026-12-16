@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <Arduino.h>
@@ -26,7 +25,7 @@ struct TelemetrySnapshot
 class TelemetryStore
 {
 public:
-    // Parse a JSON telemetry line received from the Uno.
+    // Parse a JSON telemetry line if legacy clients provide it.
     bool updateFromJson(const String& jsonLine);
 
     // Return the latest stored snapshot.
@@ -34,6 +33,18 @@ public:
 
     // Convert the latest snapshot to JSON for the HTTP API.
     String toJson() const;
+
+    void updateLocal(
+        unsigned long uptimeMs,
+        int lineLeft,
+        int lineCenter,
+        int lineRight,
+        float distanceCm,
+        unsigned long distanceAgeMs,
+        const String& obstacleState,
+        bool controllerAlive,
+        bool motorMoving
+    );
 
 private:
     TelemetrySnapshot latest;

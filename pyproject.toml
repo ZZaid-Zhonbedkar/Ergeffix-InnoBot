@@ -1,0 +1,33 @@
+[project]
+name = "ergeffix"
+version = "1.0.0"
+description = "Environmental sensing, robotic control, capture storage, and local AI analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Zaid Zhonbedkar" },
+]
+
+[project.optional-dependencies]
+desktop = [
+  "PySide6>=6.7,<7.0",
+  "requests>=2.31,<3.0",
+  "pillow",
+]
+mcp = [
+  "mcp[cli]>=1.9,<2.0",
+  "requests>=2.31,<3.0",
+  "pandas>=2.2,<3.0",
+  "numpy>=2.0,<3.0",
+  "jupyter>=1.1,<2.0",
+  "ipykernel>=6.29,<7.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests", "ai/tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100

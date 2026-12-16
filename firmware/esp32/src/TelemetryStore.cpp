@@ -1,4 +1,3 @@
-
 #include "TelemetryStore.h"
 
 #include <stdlib.h>
@@ -180,7 +179,7 @@ String TelemetryStore::toJson() const
     if (!latest.available)
     {
         return "{\"available\":false,"
-               "\"message\":\"Waiting for Uno telemetry\"}";
+               "\"message\":\"Waiting for ESP32 robot telemetry\"}";
     }
 
     String json = "{\"available\":true";
@@ -222,4 +221,29 @@ String TelemetryStore::toJson() const
     json += "}";
 
     return json;
+}
+
+void TelemetryStore::updateLocal(
+    unsigned long uptimeMs,
+    int lineLeft,
+    int lineCenter,
+    int lineRight,
+    float distanceCm,
+    unsigned long distanceAgeMs,
+    const String& obstacleState,
+    bool controllerAlive,
+    bool motorMoving
+)
+{
+    latest.available = true;
+    latest.uptimeMs = uptimeMs;
+    latest.lineLeft = lineLeft;
+    latest.lineCenter = lineCenter;
+    latest.lineRight = lineRight;
+    latest.distanceCm = distanceCm;
+    latest.distanceAgeMs = distanceAgeMs;
+    latest.obstacleState = obstacleState;
+    latest.heartbeatAlive = controllerAlive;
+    latest.motorMoving = motorMoving;
+    latest.receivedAtMs = millis();
 }

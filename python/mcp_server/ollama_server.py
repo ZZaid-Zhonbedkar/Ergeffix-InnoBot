@@ -14,8 +14,8 @@ from mcp.server.fastmcp import FastMCP
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATABASE_PATH = PROJECT_ROOT / "data" / "ergeffix.db"
 OLLAMA_URL = os.getenv("ERGEFFIX_OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-TEXT_MODEL = os.getenv("ERGEFFIX_QWEN_MODEL", "qwen2.5:0.5b")
-VISION_MODEL = os.getenv("ERGEFFIX_LLAVA_MODEL", "llava:latest")
+TEXT_MODEL = os.getenv("ERGEFFIX_QWEN_MODEL", "ergeffix-analyst:latest")
+VISION_MODEL = os.getenv("ERGEFFIX_LLAVA_MODEL", "ergeffix-vision:latest")
 
 mcp = FastMCP("Ergeffix Ollama")
 
@@ -71,10 +71,20 @@ def ask_text_model(prompt: str, temperature: float = 0.2) -> dict[str, Any]:
             {"role": "user", "content": prompt},
         ],
         "stream": False,
-        "options": {"temperature": temperature},
+        "think": False,
+        "keep_alive": "2m",
+        "options": {
+            "temperature": temperature,
+            "top_p": 0.8,
+            "top_k": 20,
+            "num_ctx": 4096,
+            "num_predict": 600,
+            "num_batch": 128,
+            "repeat_penalty": 1.05,
+        },
     }
     try:
-        result = request_json("POST", "/api/chat", payload)
+        result = request_json("POST", "/api/chat", payload, timeout=180)
         content = result.get("message", {}).get("content", "").strip()
         return {"model": TEXT_MODEL, "answer": content, "done": result.get("done", False)}
     except requests.exceptions.RequestException as exc:
@@ -106,7 +116,15 @@ def analyze_capture(capture_id: int, question: str | None = None) -> dict[str, A
         "model": VISION_MODEL,
         "messages": [{"role": "user", "content": prompt, "images": [encoded]}],
         "stream": False,
-        "options": {"temperature": 0.1},
+        "keep_alive": "2m",
+        "options": {
+            "temperature": 0.1,
+            "top_p": 0.8,
+            "num_ctx": 4096,
+            "num_predict": 512,
+            "num_batch": 128,
+            "repeat_penalty": 1.05,
+        },
     }
 
     try:

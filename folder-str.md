@@ -1,29 +1,10 @@
 Ergeffix/
 │
 ├── firmware/
-│   ├── arduino_uno/
-│   │   ├── platformio.ini
-│   │   ├── include/
-│   │   │   └── RobotPins.h
-│   │   └── src/
-│   │       ├── main.cpp
-│   │       ├── MotorDriver.cpp
-│   │       ├── LineFollower.cpp
-│   │       ├── ObstacleAvoidance.cpp
-│   │       └── SerialProtocol.cpp
-│   │
 │   ├── esp32/
 │   │   ├── platformio.ini
 │   │   ├── include/
-│   │   │   └── BoardPins.h
 │   │   └── src/
-│   │       ├── main.cpp
-│   │       ├── SensorManager.cpp
-│   │       ├── StorageManager.cpp
-│   │       ├── RtcManager.cpp
-│   │       ├── WebServerManager.cpp
-│   │       └── UnoLink.cpp
-│   │
 │   └── esp32_cam/
 │
 ├── backend/

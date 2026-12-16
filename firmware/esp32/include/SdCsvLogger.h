@@ -1,9 +1,9 @@
-
 #pragma once
 
 #include <Arduino.h>
 #include "Esp32Sensors.h"
 #include "TelemetryStore.h"
+#include "RobotPins.h"
 
 class SdCsvLogger
 {
@@ -24,11 +24,6 @@ public:
         "/robot.csv";
 
 private:
-    static constexpr uint8_t SD_CS_PIN = 5;
-    static constexpr uint8_t SD_SCK_PIN = 18;
-    static constexpr uint8_t SD_MISO_PIN = 19;
-    static constexpr uint8_t SD_MOSI_PIN = 23;
-
     static constexpr unsigned long ROBOT_LOG_INTERVAL_MS = 1000;
 
     bool ready = false;

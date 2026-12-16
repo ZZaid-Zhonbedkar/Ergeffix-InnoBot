@@ -1,7 +1,7 @@
 #include "Esp32Sensors.h"
 
 Esp32Sensors::Esp32Sensors()
-    : dht(DHT_PIN, DHT11)
+    : dht(DHT_PIN, DHT22)
 {
 }
 

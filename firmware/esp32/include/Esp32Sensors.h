@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include <DHT.h>
+#include "RobotPins.h"
 
 struct EnvironmentalReading
 {
@@ -28,9 +29,6 @@ public:
     const EnvironmentalReading& reading() const;
 
 private:
-    static constexpr uint8_t DHT_PIN = 27;
-    static constexpr uint8_t LDR_PIN = 34;
-
     static constexpr unsigned long SAMPLE_INTERVAL_MS = 2500;
 
     DHT dht;

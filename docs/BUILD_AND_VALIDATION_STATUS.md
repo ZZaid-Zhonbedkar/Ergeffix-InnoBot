@@ -1,23 +1,29 @@
-# Build and validation status for this correction pass
+# Build and validation status
 
 | Check | Result |
 |---|---|
-| Python tests | PASS — 14 tests, 6 subtests |
-| Python bytecode compilation | PASS |
-| Ollama setup shell syntax | PASS |
-| Arduino Uno PlatformIO build | NOT RUN — PlatformIO Core/toolchain is unavailable in this environment |
-| ESP32 PlatformIO build | NOT RUN — PlatformIO Core/toolchain is unavailable in this environment |
-| UART bench test | NOT RUN |
+| ESP32 PlatformIO build | Build this firmware before upload |
+| ESP32-CAM PlatformIO build | Build separately before upload |
+| Python tests | Run `pytest -q` |
 | Sensor calibration | NOT RUN |
 | Motor direction / current test | NOT RUN |
 | Physical robot navigation | NOT RUN |
 
-The `.pio` directories and old compiled outputs are excluded from the corrected source archive so that stale binaries cannot be mistaken for the new source. Rebuild both firmware targets using the commands in `FIRMWARE_CORRECTION_NOTES.md` before uploading.
+The Arduino Uno firmware, Uno motor test, and ESP32-to-Uno UART bridge are removed. The ESP32 is the only robot motion and robot-sensor controller.
 
 ## Known calibration / design constraints
 
-1. Line sensor polarity and threshold are unverified; current defaults are `LINE_THRESHOLD = 500` and `LINE_DARK_IS_LOW = true`.
-2. The single front ultrasonic sensor supports stop-on-obstacle protection, not reliable route-around-obstacle planning.
-3. Motor polarity and actual L298N wiring are not verifiable from the source archive.
-4. The Uno-to-ESP32 TX path requires 5 V-to-3.3 V level shifting.
-5. The current firmware uses conservative software PWM values, but actual motor speed depends on the motor, battery, driver, and chassis.
+1. Line sensor polarity and threshold require hardware calibration. The ESP32 default is `LINE_THRESHOLD = 2050` with `LINE_DARK_IS_LOW = true`.
+2. The front ultrasonic sensor supports stop-on-obstacle protection, not route planning.
+3. Motor polarity and actual L298N wiring require verification against the physical chassis.
+4. The HC-SR04 echo signal must be divided or level shifted for the ESP32 3.3 V input.
+5. Motor speed is limited by software and also depends on the motor, battery, driver, and chassis.
+
+## ESP32 build commands
+
+```sh
+cd firmware/esp32
+pio run
+pio run --target upload
+pio device monitor --baud 115200
+```
