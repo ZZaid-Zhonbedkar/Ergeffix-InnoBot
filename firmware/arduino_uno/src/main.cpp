@@ -1,485 +1,201 @@
 #include <Arduino.h>
-#include <SoftwareSerial.h>
+#include <ctype.h>
+#include <DHT.h>
+#include <math.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "RobotPins.h"
-#include "MotorDriver.h"
-#include "SerialProtocol.h"
-#include "LineSensors.h"
-#include "UltrasonicSensor.h"
-#include "ObstacleDetector.h"
-#include "RobotSafety.h"
-#include "RobotTelemetry.h"
 
-// ==================================================
-// MODULE INSTANCES
-// ==================================================
+// ESP32-independent Uno fallback firmware. Serial is USB diagnostics/control.
+constexpr uint8_t MAX_SPEED = 180;
+constexpr uint16_t SAMPLE_PERIOD_MS = 250;
+constexpr uint16_t ENVIRONMENT_PERIOD_MS = 2500;
 
-MotorDriver motors;
+char inputBuffer[48];
+uint8_t inputLength = 0;
+unsigned long lastCommandMs = 0;
+unsigned long manualMotionDurationMs = 500;
+unsigned long lastSampleMs = 0;
+unsigned long lastEnvironmentMs = 0;
+unsigned long lastPrintMs = 0;
+int leftSpeed = 0;
+int rightSpeed = 0;
+int ldrAdc = 0;
+float temperatureC = NAN;
+float humidityPercent = NAN;
+bool moving = false;
+bool jsonMode = false;
+DHT dht(DHT_DATA_PIN, DHT22);
 
-SoftwareSerial esp32Serial(ESP32_RX_PIN, ESP32_TX_PIN);
-SerialProtocol protocol(esp32Serial);
+const char* GREEN = "\033[32m";
+const char* RED = "\033[31m";
+const char* CYAN = "\033[36m";
+const char* RESET = "\033[0m";
 
-LineSensors lineSensors;
-UltrasonicSensor ultrasonic;
-ObstacleDetector obstacleDetector;
-RobotSafety robotSafety;
-RobotTelemetry telemetry;
-
-// ==================================================
-// CONFIGURATION
-// ==================================================
-
-constexpr unsigned long SENSOR_REPORT_INTERVAL_MS = 500;
-constexpr unsigned long OBSTACLE_CHECK_INTERVAL_MS = 100;
-constexpr unsigned long USB_COMMAND_TIMEOUT_MS = 100;
-constexpr unsigned long LINE_CONTROL_INTERVAL_MS = 25;
-constexpr int LINE_BASE_SPEED = 85;
-constexpr int LINE_CORRECTION = 45;
-constexpr int LINE_THRESHOLD = 500;
-// Set false if the line sensor outputs a higher ADC value on dark tape.
-constexpr bool LINE_DARK_IS_LOW = true;
-
-// Motion is enabled only through the independent Uno safety gates.
-constexpr bool MOTOR_MOVEMENT_ENABLED = true;
-
-// ==================================================
-// TIMING AND SENSOR STATE
-// ==================================================
-
-unsigned long lastSensorReportMs = 0;
-unsigned long lastObstacleCheckMs = 0;
-unsigned long lastDistanceMeasurementMs = 0;
-
-char usbCommandBuffer[24];
-size_t usbCommandLength = 0;
-unsigned long lastUsbCharacterMs = 0;
-
-float latestDistanceCm = -1.0f;
-ObstacleState latestObstacleState = ObstacleState::INVALID;
-
-bool robotMoving = false;
-bool autonomousLineMode = false;
-unsigned long lastLineControlMs = 0;
-
-// ==================================================
-// MOTOR SAFETY CALLBACKS
-// ==================================================
-
-void stopMotors()
+void setMotor(uint8_t pwm, uint8_t in1, uint8_t in2, int speed)
 {
-    motors.stop();
-    robotMoving = false;
-    autonomousLineMode = false;
+    speed = constrain(speed, -255, 255);
+    digitalWrite(in1, speed > 0 ? HIGH : LOW);
+    digitalWrite(in2, speed < 0 ? HIGH : LOW);
+    analogWrite(pwm, abs(speed));
 }
 
-bool setOperatingMode(bool autonomous)
+void drive(int left, int right)
 {
-    stopMotors();
-    autonomousLineMode = autonomous;
-    lastLineControlMs = 0;
-    return true;
+    leftSpeed = constrain(left, -MAX_SPEED, MAX_SPEED);
+    rightSpeed = constrain(right, -MAX_SPEED, MAX_SPEED);
+    setMotor(MOTOR_LEFT_PWM, MOTOR_LEFT_IN1, MOTOR_LEFT_IN2, leftSpeed);
+    setMotor(MOTOR_RIGHT_PWM, MOTOR_RIGHT_IN1, MOTOR_RIGHT_IN2, rightSpeed);
+    moving = leftSpeed != 0 || rightSpeed != 0;
 }
 
-bool driveMotorsSafely(int leftSpeed, int rightSpeed)
+void stopRobot(const __FlashStringHelper* reason)
 {
-    // A stop request must always be allowed.
-    if (leftSpeed == 0 && rightSpeed == 0)
+    drive(0, 0);
+    Serial.print(RED);
+    Serial.print(F("STOP | "));
+    Serial.print(reason);
+    Serial.println(RESET);
+}
+
+void printTelemetry()
+{
+    if (jsonMode)
     {
-        stopMotors();
-        return true;
+        Serial.print(F("{\"type\":\"telemetry\",\"uptime_ms\":"));
+        Serial.print(millis());
+        Serial.print(F(",\"temperature_c\":"));
+        if (isnan(temperatureC)) Serial.print(F("null")); else Serial.print(temperatureC, 1);
+        Serial.print(F(",\"humidity_percent\":"));
+        if (isnan(humidityPercent)) Serial.print(F("null")); else Serial.print(humidityPercent, 1);
+        Serial.print(F(",\"ldr_adc\":")); Serial.print(ldrAdc);
+        Serial.print(F(",\"motor_moving\":"));
+        Serial.print(moving ? F("true") : F("false"));
+        Serial.println(F("}"));
+        return;
     }
 
-    // The Uno remains the final authority for motion permission.
-    if (!MOTOR_MOVEMENT_ENABLED)
-    {
-        stopMotors();
-        return false;
-    }
-
-    const unsigned long distanceAgeMs =
-        millis() - lastDistanceMeasurementMs;
-
-    const bool safeToMove = autonomousLineMode
-        ? robotSafety.permitsMotion(
-            latestObstacleState,
-            distanceAgeMs,
-            protocol.heartbeatAlive(),
-            leftSpeed,
-            rightSpeed)
-        : robotSafety.permitsManualMotion(
-            protocol.heartbeatAlive(),
-            leftSpeed,
-            rightSpeed);
-
-    if (!safeToMove)
-    {
-        stopMotors();
-        return false;
-    }
-
-    motors.setLeftMotor(leftSpeed);
-    motors.setRightMotor(rightSpeed);
-
-    robotMoving = true;
-    return true;
+    Serial.print(CYAN);
+    Serial.print(F("[ERGEFFIX UNO] "));
+    Serial.print(RESET);
+    Serial.print(F("t=")); Serial.print(millis() / 1000UL); Serial.print(F("s  "));
+    Serial.print(F("TEMP "));
+    if (isnan(temperatureC)) Serial.print(F("--")); else { Serial.print(temperatureC, 1); Serial.print(F(" C")); }
+    Serial.print(F("  HUM "));
+    if (isnan(humidityPercent)) Serial.print(F("--")); else { Serial.print(humidityPercent, 0); Serial.print('%'); }
+    Serial.print(F("  LDR ")); Serial.print(ldrAdc);
+    Serial.print(F("  |  MOTORS "));
+    Serial.print(moving ? F("ON") : F("OFF"));
+    Serial.println();
 }
 
-// ==================================================
-// SENSOR FUNCTIONS
-// ==================================================
-
-void reportLineSensors()
-{
-    const LineSensorReading reading = lineSensors.read();
-
-    Serial.print(F("L:"));
-    Serial.print(reading.left);
-
-    Serial.print(F(" C:"));
-    Serial.print(reading.center);
-
-    Serial.print(F(" R:"));
-    Serial.println(reading.right);
-}
-
-void updateObstacleSensor()
+void updateSensors()
 {
     const unsigned long now = millis();
+    if (now - lastSampleMs >= SAMPLE_PERIOD_MS)
+    {
+        lastSampleMs = now;
+        ldrAdc = analogRead(LDR_ANALOG_PIN);
+    }
 
-    if (now - lastObstacleCheckMs < OBSTACLE_CHECK_INTERVAL_MS)
+    if (now - lastEnvironmentMs >= ENVIRONMENT_PERIOD_MS)
+    {
+        lastEnvironmentMs = now;
+        temperatureC = dht.readTemperature();
+        humidityPercent = dht.readHumidity();
+    }
+}
+
+void printHelp()
+{
+    Serial.println(F("Commands: F [speed] [ms], B [speed] [ms], L [speed] [ms], R [speed] [ms], STOP, FORMAT ANSI|JSON, STATUS?, HELP"));
+    Serial.println(F("Drive commands are timed (default 500 ms, max 5000 ms). No obstacle sensor interlock; operate with supervision."));
+}
+
+void handleCommand(char* command)
+{
+    while (*command == ' ') ++command;
+    if (*command == '\0') return;
+
+    char* token = strtok(command, " ");
+    if (!token) return;
+    for (char* p = token; *p; ++p) *p = toupper(*p);
+
+    if (!strcmp(token, "STOP")) { stopRobot(F("USER")); return; }
+    if (!strcmp(token, "HELP")) { printHelp(); return; }
+    if (!strcmp(token, "STATUS?")) { printTelemetry(); return; }
+    if (!strcmp(token, "FORMAT"))
+    {
+        char* format = strtok(nullptr, " ");
+        if (format && (!strcmp(format, "JSON") || !strcmp(format, "json"))) jsonMode = true;
+        else jsonMode = false;
+        Serial.println(jsonMode ? F("Telemetry format: JSON lines") : F("Telemetry format: ANSI console"));
         return;
-
-    lastObstacleCheckMs = now;
-
-    latestDistanceCm = ultrasonic.readDistanceCm();
-    lastDistanceMeasurementMs = millis();
-
-    latestObstacleState =
-        obstacleDetector.evaluate(latestDistanceCm);
-
-    if (robotMoving &&
-        latestObstacleState != ObstacleState::CLEAR)
-    {
-        stopMotors();
-
-        Serial.println(
-            F("SAFETY:STOP_OBSTACLE_OR_INVALID_READING")
-        );
     }
+    int requestedSpeed = MAX_SPEED;
+    unsigned long durationMs = 500;
+    char* speedToken = strtok(nullptr, " ");
+    char* durationToken = strtok(nullptr, " ");
+    if (speedToken) requestedSpeed = constrain(atoi(speedToken), 0, MAX_SPEED);
+    if (durationToken) durationMs = constrain(atol(durationToken), 100UL, 5000UL);
+
+    int left = 0, right = 0;
+    if (!strcmp(token, "F")) left = right = requestedSpeed;
+    else if (!strcmp(token, "B")) left = right = -requestedSpeed;
+    else if (!strcmp(token, "L")) { left = -requestedSpeed; right = requestedSpeed; }
+    else if (!strcmp(token, "R")) { left = requestedSpeed; right = -requestedSpeed; }
+    else { Serial.println(F("Unknown command. Send HELP.")); return; }
+
+    drive(left, right);
+    lastCommandMs = millis();
+    manualMotionDurationMs = durationMs;
+    Serial.print(GREEN); Serial.print(F("Drive accepted for ")); Serial.print(durationMs); Serial.print(F(" ms")); Serial.println(RESET);
 }
 
-void reportObstacleStatus()
-{
-    Serial.print(F("DISTANCE:"));
-
-    if (latestDistanceCm < 0.0f)
-    {
-        Serial.print(F("INVALID"));
-    }
-    else
-    {
-        Serial.print(latestDistanceCm, 1);
-        Serial.print(F(" cm"));
-    }
-
-    Serial.print(F(" | OBSTACLE:"));
-    Serial.println(
-        obstacleDetector.stateName(latestObstacleState)
-    );
-
-    Serial.print(F("DISTANCE_AGE_MS:"));
-    Serial.println(millis() - lastDistanceMeasurementMs);
-}
-
-// ==================================================
-// JSON TELEMETRY
-// ==================================================
-
-void reportTelemetry()
-{
-    const LineSensorReading lines = lineSensors.read();
-
-    RobotTelemetryData data;
-
-    data.uptimeMs = millis();
-
-    data.lineLeft = lines.left;
-    data.lineCenter = lines.center;
-    data.lineRight = lines.right;
-
-    data.distanceCm = latestDistanceCm;
-    data.distanceAgeMs =
-        millis() - lastDistanceMeasurementMs;
-
-    data.obstacleState = latestObstacleState;
-    data.heartbeatAlive = protocol.heartbeatAlive();
-    data.motorMoving = robotMoving;
-
-    // Send telemetry to ESP32 over UART.
-    // USB Serial remains available for diagnostics.
-    telemetry.printJson(esp32Serial, data);
-}
-
-// ==================================================
-// USB DIAGNOSTIC COMMANDS
-// ==================================================
-
-void handleUsbCommand()
-{
-    if (strcmp(usbCommandBuffer, "LINES") == 0)
-    {
-        reportLineSensors();
-    }
-    else if (strcmp(usbCommandBuffer, "DISTANCE") == 0)
-    {
-        reportObstacleStatus();
-    }
-    else if (strcmp(usbCommandBuffer, "STOP") == 0)
-    {
-        stopMotors();
-        Serial.println(F("OK:STOP"));
-    }
-    else if (strcmp(usbCommandBuffer, "STATUS?") == 0)
-    {
-        Serial.print(F("HEARTBEAT:"));
-        Serial.println(
-            protocol.heartbeatAlive() ? F("OK") : F("MISSING")
-        );
-
-        Serial.print(F("OBSTACLE:"));
-        Serial.println(
-            obstacleDetector.stateName(latestObstacleState)
-        );
-
-        Serial.print(F("DISTANCE_AGE_MS:"));
-        Serial.println(millis() - lastDistanceMeasurementMs);
-
-        Serial.print(F("MOTOR_MODE:"));
-        Serial.println(
-            MOTOR_MOVEMENT_ENABLED
-                ? F("SAFETY_GATED")
-                : F("DISABLED")
-        );
-
-        Serial.print(F("MOVING:"));
-        Serial.println(robotMoving ? F("YES") : F("NO"));
-    }
-    else if (usbCommandBuffer[0] != '\0')
-    {
-        Serial.println(F("ERROR:UNKNOWN_USB_COMMAND"));
-    }
-}
-
-void updateUsbCommands()
+void readSerialCommands()
 {
     while (Serial.available() > 0)
     {
-        const char incoming =
-            static_cast<char>(Serial.read());
-
-        lastUsbCharacterMs = millis();
-
-        if (incoming == '\r')
-            continue;
-
-        if (incoming == '\n')
+        const char ch = static_cast<char>(Serial.read());
+        if (ch == '\r') continue;
+        if (ch == '\n')
         {
-            usbCommandBuffer[usbCommandLength] = '\0';
-
-            handleUsbCommand();
-
-            usbCommandLength = 0;
-            usbCommandBuffer[0] = '\0';
-
+            inputBuffer[inputLength] = '\0';
+            handleCommand(inputBuffer);
+            inputLength = 0;
             continue;
         }
-
-        if (usbCommandLength < sizeof(usbCommandBuffer) - 1)
-        {
-            usbCommandBuffer[usbCommandLength++] = incoming;
-        }
-        else
-        {
-            usbCommandLength = 0;
-            usbCommandBuffer[0] = '\0';
-
-            Serial.println(F("ERROR:USB_COMMAND_TOO_LONG"));
-        }
-    }
-
-    // Discard incomplete USB commands.
-    if (usbCommandLength > 0 &&
-        millis() - lastUsbCharacterMs >= USB_COMMAND_TIMEOUT_MS)
-    {
-        usbCommandLength = 0;
-        usbCommandBuffer[0] = '\0';
+        if (inputLength < sizeof(inputBuffer) - 1) inputBuffer[inputLength++] = ch;
+        else { inputLength = 0; Serial.println(F("Input too long; discarded.")); }
     }
 }
-
-// ==================================================
-// AUTONOMOUS LINE FOLLOWER
-// ==================================================
-
-void updateLineFollower()
-{
-    if (!autonomousLineMode)
-        return;
-
-    if (!MOTOR_MOVEMENT_ENABLED)
-    {
-        motors.stop();
-        robotMoving = false;
-        return;
-    }
-
-    const unsigned long now = millis();
-    if (now - lastLineControlMs < LINE_CONTROL_INTERVAL_MS)
-        return;
-    lastLineControlMs = now;
-
-    // The local Uno retains authority over all safety decisions.
-    if (!protocol.heartbeatAlive())
-    {
-        stopMotors();
-        return;
-    }
-
-    const unsigned long distanceAgeMs = now - lastDistanceMeasurementMs;
-    if (latestObstacleState != ObstacleState::CLEAR ||
-        distanceAgeMs > 300)
-    {
-        motors.stop();
-        robotMoving = false;
-        return;
-    }
-
-    const LineSensorReading reading = lineSensors.read();
-    const bool leftOnLine = LINE_DARK_IS_LOW
-        ? reading.left < LINE_THRESHOLD : reading.left > LINE_THRESHOLD;
-    const bool centerOnLine = LINE_DARK_IS_LOW
-        ? reading.center < LINE_THRESHOLD : reading.center > LINE_THRESHOLD;
-    const bool rightOnLine = LINE_DARK_IS_LOW
-        ? reading.right < LINE_THRESHOLD : reading.right > LINE_THRESHOLD;
-
-    int leftSpeed = 0;
-    int rightSpeed = 0;
-
-    if (centerOnLine && !leftOnLine && !rightOnLine)
-    {
-        leftSpeed = LINE_BASE_SPEED;
-        rightSpeed = LINE_BASE_SPEED;
-    }
-    else if (leftOnLine && !rightOnLine)
-    {
-        leftSpeed = LINE_BASE_SPEED - LINE_CORRECTION;
-        rightSpeed = LINE_BASE_SPEED;
-    }
-    else if (rightOnLine && !leftOnLine)
-    {
-        leftSpeed = LINE_BASE_SPEED;
-        rightSpeed = LINE_BASE_SPEED - LINE_CORRECTION;
-    }
-    else if (leftOnLine && centerOnLine && !rightOnLine)
-    {
-        leftSpeed = LINE_BASE_SPEED - (LINE_CORRECTION / 2);
-        rightSpeed = LINE_BASE_SPEED;
-    }
-    else if (rightOnLine && centerOnLine && !leftOnLine)
-    {
-        leftSpeed = LINE_BASE_SPEED;
-        rightSpeed = LINE_BASE_SPEED - (LINE_CORRECTION / 2);
-    }
-    else
-    {
-        // Ambiguous or lost line: stop instead of guessing a direction.
-        motors.stop();
-        robotMoving = false;
-        return;
-    }
-
-    if (robotSafety.permitsMotion(
-            latestObstacleState, distanceAgeMs,
-            protocol.heartbeatAlive(), leftSpeed, rightSpeed))
-    {
-        motors.setLeftMotor(leftSpeed);
-        motors.setRightMotor(rightSpeed);
-        robotMoving = true;
-    }
-    else
-    {
-        motors.stop();
-        robotMoving = false;
-    }
-}
-
-// ==================================================
-// SETUP
-// ==================================================
 
 void setup()
 {
+    pinMode(MOTOR_LEFT_PWM, OUTPUT); pinMode(MOTOR_LEFT_IN1, OUTPUT); pinMode(MOTOR_LEFT_IN2, OUTPUT);
+    pinMode(MOTOR_RIGHT_PWM, OUTPUT); pinMode(MOTOR_RIGHT_IN1, OUTPUT); pinMode(MOTOR_RIGHT_IN2, OUTPUT);
+    pinMode(LDR_ANALOG_PIN, INPUT);
+    dht.begin();
     Serial.begin(115200);
-    esp32Serial.begin(9600);
-
-    motors.begin();
-    motors.stop();
-
-    lineSensors.begin();
-    ultrasonic.begin();
-
-    protocol.begin();
-    protocol.setStopCallback(stopMotors);
-    protocol.setDriveCallback(driveMotorsSafely);
-    protocol.setModeCallback(setOperatingMode);
-
-    latestDistanceCm = -1.0f;
-    latestObstacleState = ObstacleState::INVALID;
-
-    lastDistanceMeasurementMs = 0;
-    lastObstacleCheckMs = 0;
-    lastSensorReportMs = millis();
-
-    Serial.println(F("Ergeffix Uno initialized."));
-    Serial.println(F("ESP32 UART: 9600 baud."));
-    Serial.println(F("Telemetry output: ESP32 UART."));
-    Serial.println(F("USB diagnostics: 115200 baud."));
-    Serial.println(F("Motor control: safety-gated; conservative speed limit."));
-    Serial.println(F("Line-follow threshold: 500; dark-is-low: configurable."));
-    Serial.println(F("USB commands:"));
-    Serial.println(F("  LINES"));
-    Serial.println(F("  DISTANCE"));
-    Serial.println(F("  STATUS?"));
-    Serial.println(F("  STOP"));
+    drive(0, 0);
+    delay(250);
+    Serial.println(F("\033[2J\033[H\033[1;36mERGEFFIX ENVIROVER | ARDUINO UNO CONTROLLER\033[0m"));
+    Serial.println(F("Boot-safe: motors stopped. Serial 115200 baud."));
+    Serial.println(F("Sensors: DHT22 on D2, LDR voltage-divider output on A3."));
+    printHelp();
 }
-
-// ==================================================
-// MAIN LOOP
-// ==================================================
 
 void loop()
 {
-    // Handle ESP32 commands, heartbeat and drive timeout.
-    protocol.update();
+    readSerialCommands();
+    updateSensors();
+    if (moving && millis() - lastCommandMs >= manualMotionDurationMs)
+        stopRobot(F("COMMAND TIMEOUT"));
 
-    // Handle USB diagnostics separately.
-    updateUsbCommands();
-
-    // Ultrasonic sensing is active only for explicit line/obstacle mode.
-    if (autonomousLineMode)
+    if (millis() - lastPrintMs >= 500)
     {
-        updateObstacleSensor();
-    }
-
-    // Autonomous steering is computed locally on the Uno.
-    updateLineFollower();
-
-    // Send JSON telemetry every 500 ms over UART.
-    const unsigned long now = millis();
-
-    if (now - lastSensorReportMs >= SENSOR_REPORT_INTERVAL_MS)
-    {
-        lastSensorReportMs = now;
-        reportTelemetry();
+        lastPrintMs = millis();
+        printTelemetry();
     }
 }
